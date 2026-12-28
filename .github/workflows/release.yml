@@ -64,8 +64,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up the build
-        uses: ./.github/actions/setup-build
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
 
       - name: Setup keystore
         run: |
@@ -109,7 +115,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.MORPHE_AAMATT_APP_ID }}
+          app-id: ${{ vars.MORPHE_AAMATT_APP_ID }}
           private-key: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
           owner: MorpheApp
 
